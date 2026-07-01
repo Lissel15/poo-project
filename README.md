@@ -1,46 +1,49 @@
-#Sistema de Gestión de Empleados
-Este proyecto es una aplicación en Java que implementa un sistema básico de gestión de nóminas y empleados utilizando los principios de Programación Orientada a Objetos (POO), específicamente herencia y polimorfismo.
+Sistema de Gestión de Empleados en Java
+Este proyecto es una implementación educativa de un sistema de nómina que utiliza los pilares de la Programación Orientada a Objetos (POO) en Java, tales como la herencia, el polimorfismo y el uso de clases abstractas.
 
-Descripción
-El sistema permite administrar diferentes tipos de empleados, calculando sus ingresos (salarios) de acuerdo con sus condiciones laborales específicas (asalariado, por horas, por comisión, o base más comisión).
+📋 Descripción del Proyecto
+El sistema permite gestionar diferentes perfiles de empleados dentro de una organización. Cada tipo de empleado tiene una lógica distinta para el cálculo de sus ingresos, lo cual se maneja a través de la clase base abstracta Empleado y sus respectivas extensiones.
 
-Estructura de Clases
-El diseño se basa en una jerarquía de clases donde Empleado actúa como la clase base abstracta.
+Jerarquía de Clases
+Empleado (Abstract): Clase base con atributos comunes (nombre, apellido, NSS).
 
-Empleado (Abstracta): Define los atributos comunes como nombre, apellido, número de seguro social y tipo de empleado, además de declarar el método abstracto Ingreso().
+EmpleadoAsalariado: Sueldo fijo semanal.
 
-EmpleadoAsalariado: Empleados con un sueldo fijo semanal.
+EmpleadoPorHoras: Salario calculado por horas trabajadas.
 
-EmpleadoPorHoras: Empleados cuyo sueldo depende de las horas trabajadas y una tarifa por hora.
+EmpleadoComision: Ingresos basados en porcentaje de ventas.
 
-EmpleadoComision: Empleados que reciben ingresos basados en ventas brutas y una tarifa de comisión.
+EmpleadoBaseMasComision: Salario base más comisión por ventas.
 
-EmpleadoBaseMasComision: Empleados que combinan un salario base con una comisión por ventas.
+🚀 Características
+Polimorfismo: Implementación de métodos abstractos para cálculos específicos por tipo de empleado.
 
-Tecnologías utilizadas
-Lenguaje: Java
+Validación: Manejo básico de datos inválidos (ej. horas trabajadas fuera de rango o ventas nulas).
 
-Paradigma: Programación Orientada a Objetos (POO)
+Modularidad: Estructura clara para facilitar la escalabilidad del sistema.
 
-Cómo ejecutar el proyecto
-Asegúrate de tener instalado el JDK (Java Development Kit).
+🛠️ Requisitos
+JDK 8 o superior.
 
-Copia el código en un archivo llamado Main.java (o separa las clases en sus archivos correspondientes).
+Cualquier editor de texto o IDE (IntelliJ IDEA, Eclipse, VS Code).
 
-Compila el archivo desde tu terminal:
-
-Bash
-javac Main.java
-Ejecuta el programa:
+💻 Instalación y Ejecución
+Clona el repositorio:
 
 Bash
-java Main
-Ejemplo de uso
-El sistema instancia diversos objetos de las clases hijas y muestra sus datos junto con el cálculo de su ingreso total.
+git clone https://github.com/tu-usuario/nombre-del-repo.git
+Compila los archivos Java:
+
+Bash
+javac *.java
+Ejecuta la clase principal:
+
+Bash
+java main
+📝 Ejemplo de Uso
+El programa genera objetos de cada tipo de empleado y despliega su información detallada y cálculo de ingresos en consola:
 
 Java
-// Ejemplo rápido de instanciación
 EmpleadoAsalariado emp = new EmpleadoAsalariado("LISSEL", "POLVO", 132421, "ASALARIADO", 2500);
 emp.mostrarEmpleado();
 emp.Ingreso();
-Este proyecto fue desarrollado como ejercicio práctico para comprender el uso de clases abstractas y el método @Override en Java.
